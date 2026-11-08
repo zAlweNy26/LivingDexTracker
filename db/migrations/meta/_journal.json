@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1794152296133,
+      "tag": "20261108153816_long_sage",
+      "breakpoints": true
+    }
+  ]
+}

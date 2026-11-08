@@ -1,4 +1,5 @@
 import { defu } from 'defu'
+import { getAuthRedirect } from '#shared/utils/auth'
 
 type MiddlewareOptions = false | {
   /**
@@ -28,28 +29,20 @@ declare module 'vue-router' {
 }
 
 export default defineNuxtRouteMiddleware(async (to) => {
-  // If auth is disabled, skip middleware
   if (to.meta?.auth === false) return
 
   const { loggedIn, options, fetchSession } = useAuth()
   const { only, redirectUserTo, redirectGuestTo } = defu(to.meta?.auth, options)
 
-  // If guest mode, redirect if authenticated
-  if (only === 'guest' && loggedIn.value) {
-    // Avoid infinite redirect
-    if (to.path === redirectUserTo) return
-
-    return navigateTo(redirectUserTo)
+  if (only === 'guest') {
+    const redirect = getAuthRedirect(only, loggedIn.value, to.path, { redirectUserTo, redirectGuestTo })
+    if (redirect) return navigateTo(redirect)
   }
 
-  // If client-side, fetch session between each navigation
   if (import.meta.client) await fetchSession()
 
-  // If not authenticated, redirect to home
-  if (!loggedIn.value && only === 'user') {
-    // Avoid infinite redirect
-    if (to.path === redirectGuestTo) return
-
-    return navigateTo(redirectGuestTo)
+  if (only === 'user') {
+    const redirect = getAuthRedirect(only, loggedIn.value, to.path, { redirectUserTo, redirectGuestTo })
+    if (redirect) return navigateTo(redirect)
   }
 })

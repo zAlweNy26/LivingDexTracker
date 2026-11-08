@@ -1,10 +1,12 @@
-import type { ClientOptions, InferSessionFromClient, InferUserFromClient } from 'better-auth/client'
+import type { BetterAuthClientOptions, InferSessionFromClient, InferUserFromClient } from 'better-auth/client'
 import type { RouteLocationRaw } from 'vue-router'
 import { createAuthClient } from 'better-auth/client'
 
 export function useAuth() {
   const url = useRequestURL()
-  const headers = import.meta.server ? useRequestHeaders() : undefined
+  const headers = import.meta.server
+    ? useRequestHeaders()
+    : undefined
 
   const client = createAuthClient({
     baseURL: url.origin,
@@ -14,9 +16,11 @@ export function useAuth() {
   })
 
   const options = useRuntimeConfig().public.auth
-  const session = useState<InferSessionFromClient<ClientOptions> | null>('auth:session', () => null)
-  const user = useState<InferUserFromClient<ClientOptions> | null>('auth:user', () => null)
-  const sessionFetching = import.meta.server ? ref(false) : useState('auth:sessionFetching', () => false)
+  const session = useState<InferSessionFromClient<BetterAuthClientOptions> | null>('auth:session', () => null)
+  const user = useState<InferUserFromClient<BetterAuthClientOptions> | null>('auth:user', () => null)
+  const sessionFetching = import.meta.server
+    ? ref(false)
+    : useState('auth:sessionFetching', () => false)
 
   const fetchSession = async () => {
     if (sessionFetching.value) {
@@ -47,6 +51,8 @@ export function useAuth() {
     user,
     signIn: client.signIn,
     signUp: client.signUp,
+    requestPasswordReset: client.requestPasswordReset,
+    resetPassword: client.resetPassword,
     loggedIn: computed(() => !!session.value),
     async signOut({ redirectTo }: { redirectTo?: RouteLocationRaw } = {}) {
       const res = await client.signOut()

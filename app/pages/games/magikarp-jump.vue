@@ -6,7 +6,13 @@ const { data: pokJson } = useLazyFetch('/api/games/magikarp-jump', {
   default: () => [] as MagikarpJump[],
 })
 
-const pokPerPattern = computed(() => _GroupBy(pokJson.value, p => p.type))
+const pokPerPattern = computed(() => {
+  const groups: Record<string, MagikarpJump[]> = {}
+  for (const pokemon of pokJson.value)
+    (groups[pokemon.type] ??= []).push(pokemon)
+
+  return groups
+})
 const totPatterns = Object.keys(pokPerPattern).length
 
 const modal = useOverlay().create(MagikarpCard)
@@ -30,13 +36,13 @@ const modal = useOverlay().create(MagikarpCard)
           {{ i }}
         </p>
         <div class="flex flex-wrap justify-center items-center gap-2 p-2 rounded-md bg-neutral-100 dark:bg-neutral-800">
-          <div v-for="pok in pattern" :key="pok.index"
-               class="flex cursor-pointer flex-col items-center p-1 transition-colors rounded-md hover:bg-[var(--ui-bg-accented)] justify-center"
-               @click="modal.open(pok)">
+          <button v-for="pok in pattern" :key="pok.index" type="button"
+                  class="flex cursor-pointer flex-col items-center p-1 transition-colors rounded-md hover:bg-[var(--ui-bg-accented)] justify-center"
+                  @click="modal.open(pok)">
             <img loading="lazy" class="mb-1 size-12 md:size-16 magikarp-bounce" :style="{ animationDelay: `${Math.random() * 0.5}s` }"
                  :alt="pok.english_name" :src="`/sprites/magikarp_jump/pattern-${pok.index}.webp`">
             <span class="whitespace-pre-wrap text-center text-xs font-medium">{{ pok.english_name }}</span>
-          </div>
+          </button>
         </div>
       </div>
     </div>

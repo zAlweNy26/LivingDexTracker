@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "source": {
+    "name": "livingdex-tracker",
+    "routes": [
+      {
+        "pattern": "livingdex.danyalwe.me",
+        "custom_domain": true
+      }
+    ]
+  },
+  "resolved": {
+    "name": "livingdex-tracker",
+    "routes": [
+      {
+        "pattern": "livingdex.danyalwe.me",
+        "custom_domain": true
+      }
+    ],
+    "compatibility_date": "2026-11-08",
+    "compatibility_flags": [
+      "nodejs_als"
+    ],
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "default",
+        "database_id": "local"
+      }
+    ],
+    "kv_namespaces": [
+      {
+        "binding": "KV",
+        "id": "local"
+      }
+    ]
+  },
+  "text": "{\n  \"name\": \"livingdex-tracker\",\n  \"routes\": [\n    {\n      \"pattern\": \"livingdex.danyalwe.me\",\n      \"custom_domain\": true\n    }\n  ],\n  \"compatibility_date\": \"2026-11-08\",\n  \"compatibility_flags\": [\n    \"nodejs_als\"\n  ],\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"default\",\n      \"database_id\": \"local\"\n    }\n  ],\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"KV\",\n      \"id\": \"local\"\n    }\n  ]\n}\n"
+}

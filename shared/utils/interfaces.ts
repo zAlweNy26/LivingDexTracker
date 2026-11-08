@@ -1,24 +1,3 @@
-export interface BasePokemon {
-  index: number
-  name: string
-  form: string
-  formType: string
-  living_dex_type: string
-  gen: number
-  sub_gen: string
-  game: number
-  region: number
-  ndex: string
-  form_index: string
-  subform_index: string
-  gender_id: string
-  gmax_id: string
-}
-
-export interface FullPokemon extends BasePokemon {
-
-}
-
 export interface MagikarpJump {
   index: number
   english_name: string

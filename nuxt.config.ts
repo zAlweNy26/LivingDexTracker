@@ -1,3 +1,5 @@
+import { resolve } from 'node:path'
+import { voidPlugin } from 'void'
 import pkg from './package.json'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
@@ -11,7 +13,7 @@ export default defineNuxtConfig({
   typescript: {
     tsConfig: {
       compilerOptions: {
-        types: ['vitest/globals'],
+        types: ['vitest/globals', 'void/env'],
       },
     },
   },
@@ -21,31 +23,22 @@ export default defineNuxtConfig({
   },
 
   vite: {
-    build: {
-      rollupOptions: {
-        external: ['sharp'],
-      },
-    },
+    plugins: [
+      voidPlugin(),
+    ],
   },
 
   ssr: true,
 
   modules: [
-    'magic-regexp/nuxt',
     'motion-v/nuxt',
-    'nuxt-lodash',
     'nuxt-security',
-    'nuxt-zod-i18n',
-    '@formkit/auto-animate/nuxt',
     '@vueuse/nuxt',
     '@pinia/nuxt',
     '@nuxtjs/i18n',
     '@nuxtjs/seo',
-    '@nuxt/test-utils',
     '@nuxt/ui',
-    '@nuxthub/core',
-    '@nuxt/image',
-    '@nuxt/scripts',
+    '@nuxt/content',
     '@nuxt/eslint',
     '@compodium/nuxt',
     'nuxt-vitalizer',
@@ -67,7 +60,11 @@ export default defineNuxtConfig({
     compatibilityVersion: 4,
   },
 
-  compatibilityDate: '2025-07-01',
+  compatibilityDate: '2026-11-08',
+
+  alias: {
+    '@schema': resolve(import.meta.dirname, 'db/schema.ts'),
+  },
 
   app: {
     pageTransition: {
@@ -90,23 +87,24 @@ export default defineNuxtConfig({
     },
   },
 
-  hub: {
-    analytics: true,
-    kv: true,
-    database: true,
-    blob: true,
-  },
-
-  image: {
-    quality: 100,
+  content: {
+    database: {
+      type: 'd1',
+      bindingName: 'DB',
+    },
+    experimental: {
+      sqliteConnector: 'native',
+    },
   },
 
   icon: {
     serverBundle: 'local',
-    customCollections: [{
-      prefix: 'logo',
-      dir: './app/assets/icons',
-    }],
+    customCollections: [
+      {
+        prefix: 'logo',
+        dir: './app/assets/icons',
+      },
+    ],
   },
 
   colorMode: {
@@ -114,6 +112,11 @@ export default defineNuxtConfig({
     preference: 'system',
     fallback: 'light',
     disableTransition: false,
+  },
+
+  site: {
+    url: 'https://livingdex.danyalwe.me',
+    name: 'LivingDex Tracker',
   },
 
   seo: {
@@ -129,35 +132,11 @@ export default defineNuxtConfig({
     nonce: true,
   },
 
-  lodash: {
-    prefix: '_',
-  },
-
-  zodI18n: {
-    dateFormat: {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-    },
-    localeCodesMapping: {
-      'en-GB': 'en',
-      'en-US': 'en',
-      'it-IT': 'it',
-      'es-ES': 'es',
-      'fr-FR': 'fr',
-      'de-DE': 'de',
-    },
-  },
-
   i18n: {
-    baseUrl: '',
-    bundle: {
-      optimizeTranslationDirective: false,
-    },
+    baseUrl: 'https://livingdex.danyalwe.me',
     experimental: {
       typedPages: true,
       typedOptionsAndMessages: 'default',
-      generatedLocaleFilePathFormat: 'off',
       alternateLinkCanonicalQueries: true,
     },
     compilation: {
@@ -196,7 +175,6 @@ export default defineNuxtConfig({
         file: 'de-DE.json',
       },
     ],
-    lazy: true,
     defaultLocale: 'en',
     strategy: 'no_prefix',
     detectBrowserLanguage: {
@@ -208,18 +186,26 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    preset: 'cloudflare_module',
+    modules: ['void/nitro'],
+    cloudflare: {
+      dev: {
+        configPath: './.void-wrangler.jsonc',
+      },
+    },
     experimental: {
       openAPI: true,
     },
     routeRules: {
-      '/img/**': { headers: { 'cache-control': `public,max-age=${60 * 60 * 24 * 7},s-maxage=${60 * 60 * 24 * 7}` } },
-      '/_ipx/**': { headers: { 'cache-control': `public,max-age=${60 * 60 * 24 * 7},s-maxage=${60 * 60 * 24 * 7}` } },
-      '/_nuxt/**': { headers: { 'cache-control': `public,max-age=${60 * 60 * 24 * 7},s-maxage=${60 * 60 * 24 * 7}` } },
+      '/_nuxt/**': {
+        headers: { 'cache-control': `public,max-age=${60 * 60 * 24 * 7},s-maxage=${60 * 60 * 24 * 7}` },
+      },
     },
   },
 
   routeRules: {
-    '/boxes': { ssr: false },
+    '/boxes': { ssr: false, robots: false },
+    '/__compodium__/**': { robots: false },
     '/api/**': { cors: true },
   },
 

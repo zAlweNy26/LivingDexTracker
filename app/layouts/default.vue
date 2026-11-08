@@ -43,13 +43,15 @@ useHead({
 })
 
 useSeoMeta({
-  titleTemplate: t => t ? `${t} | ${title}` : title,
+  titleTemplate: t => t
+    ? `${t} | ${title}`
+    : title,
   title: seoTitle,
   description: t('home.description'),
   ogImage: '/__og-image__/image/og.png',
   twitterTitle: seoTitle,
   twitterDescription: t('home.description'),
-  twitterImage: `/logo_squared.webp`,
+  twitterImage: `/logo.webp`,
   twitterCard: 'app',
 })
 
@@ -68,10 +70,10 @@ const head = useLocaleHead({
     <Html :lang="head.htmlAttrs?.lang" :dir="head.htmlAttrs?.dir">
       <Head>
         <template v-for="link in head.link" :key="link.id">
-          <Link :id="link.id" :rel="link.rel" :href="link.href" :hreflang="link.hreflang" />
+          <Link :id="link.id" :rel="link.rel" :href="link.href" :hreflang="'hreflang' in link ? link.hreflang : undefined" />
         </template>
         <template v-for="meta in head.meta" :key="meta.id">
-          <Meta :id="meta.id" :property="meta.property" :content="meta.content" />
+          <Meta :id="meta.id ? String(meta.id) : undefined" :property="meta.property" :content="meta.content != null ? String(meta.content) : undefined" />
         </template>
       </Head>
       <Body class="scroll-smooth min-h-dvh antialiased transition-colors">

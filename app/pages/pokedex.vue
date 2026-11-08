@@ -1,14 +1,23 @@
 <script lang="ts" setup>
-import type { BasePokemon } from '#shared/utils/interfaces'
+import type { PokedexEntry } from '#shared/utils/pokedex'
 
-const { data: pokJson } = useLazyFetch('/api/pokemon/originals', {
-  default: () => [] as BasePokemon[],
+const { t, locale } = useI18n()
+const { data: pokJson, refresh } = useLazyFetch<PokedexEntry[]>('/api/pokedex', {
+  query: { locale: locale.value },
+  default: () => [] as PokedexEntry[],
 })
 
-const { t } = useI18n()
 const onlySprites = ref(false), searchText = ref('')
 
-const pokGens = computed(() => _GroupBy(pokJson.value, p => p.gen))
+watch(locale, () => refresh())
+
+const pokGens = computed(() => {
+  const groups: Record<number, PokedexEntry[]> = {}
+  for (const pokemon of pokJson.value)
+    (groups[pokemon.generation] ??= []).push(pokemon)
+
+  return groups
+})
 
 const searchFilter = computed(() => {
   return pokJson.value.filter(v => v.name.toLowerCase().includes(searchText.value.toLowerCase()))
@@ -17,7 +26,9 @@ const searchFilter = computed(() => {
 function replaceGenTitle(gen: number) {
   const title = GenTitles[gen - 1]
   const games = t(`pokedex.games.${gen}`).split(' , ')
-  return title?.replace(/\{(\d+)\}/g, (match, index) => games[index] !== undefined ? games[index] : match)
+  return title?.replace(/\{(\d+)\}/g, (match, index) => games[index] !== undefined
+    ? games[index]
+    : match)
 }
 </script>
 
@@ -37,7 +48,7 @@ function replaceGenTitle(gen: number) {
           {{ $t('search.result') }}
         </p>
         <div v-if="searchFilter.length" class="flex flex-wrap justify-center items-center gap-2 p-2 rounded-md bg-neutral-100 dark:bg-neutral-800">
-          <PokemonBox v-for="(pok, j) in searchFilter" :key="`pok_${j}`" v-bind="pok" :sprite="onlySprites" />
+          <PokedexBox v-for="pok in searchFilter" :key="`pok_${pok.ndex}`" :entry="pok" :sprite-only="onlySprites" />
         </div>
         <p v-else class="p-2 font-medium">
           {{ $t('pokedex.empty') }}
@@ -59,7 +70,7 @@ function replaceGenTitle(gen: number) {
           </UButton>
           <template #content>
             <div class="grid grid-cols-[repeat(auto-fit,minmax(min-content,5rem))] place-items-center mt-2 gap-2 p-2 rounded-md bg-neutral-100 dark:bg-neutral-800">
-              <PokemonBox v-for="(pok, j) in gen" :key="`gen_${i}_pok_${j}`" v-bind="pok" :sprite="onlySprites" />
+              <PokedexBox v-for="pok in gen" :key="`gen_${i}_pok_${pok.ndex}`" :entry="pok" :sprite-only="onlySprites" />
             </div>
           </template>
         </UCollapsible>

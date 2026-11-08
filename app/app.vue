@@ -14,7 +14,7 @@ const seoTitle = computed(() => {
   return t(`header.${routeName}`)
 })
 
-defineOgImageComponent('SeoImage', {
+defineOgImage('SeoImage', {
   headline: seoTitle.value,
   title,
   description: t('seoDescription'),

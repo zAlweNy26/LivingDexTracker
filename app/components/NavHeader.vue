@@ -3,7 +3,7 @@ import type { DropdownMenuItem } from '@nuxt/ui'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const { loggedIn, user } = useAuth()
+const { loggedIn, user, signOut } = useAuth()
 const settings = useSettingsStore()
 const { toggleTheme } = settings
 const { isDark } = storeToRefs(settings)
@@ -86,7 +86,7 @@ const userItems = computed<DropdownMenuItem[]>(() => [
   {
     label: t('account.logout'),
     icon: 'i-tabler-logout',
-    onSelect: () => console.log('sign out'),
+    onSelect: () => signOut(),
   },
 ])
 </script>

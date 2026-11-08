@@ -26,7 +26,9 @@
     "boxes": "Dex Box",
     "faqs": "FAQ",
     "games": "Altri Giochi",
-    "auth": "Accedi"
+    "auth": "Accedi",
+    "forgot": "Password Dimenticata",
+    "reset-password": "Reimposta Password"
   },
   "footer": {
     "copyright": "Copyright © 2023-{0} {1} - Tutti i diritti riservati",
@@ -72,6 +74,11 @@
     "search": "Cerca un Pokémon...",
     "onlySprites": "Mostra solo sprite",
     "generation": "Gen. {0}",
+    "loading": "Caricamento dei dati del Pokémon...",
+    "loadError": "Impossibile caricare i dati del Pokémon.",
+    "forms": "Forme ({0})",
+    "shinyLocked": "Shiny bloccato",
+    "availableIn": "Disponibile in",
     "games": {
       "1": "Rosso , Verde , Blu , Giallo",
       "2": "Oro , Argento , Cristallo",
@@ -89,6 +96,38 @@
     "chineseExclusives": "Esclusivi cinesi"
   },
   "auth": {
+    "errors": {
+      "email": "Inserisci un indirizzo email valido.",
+      "usernameLength": "Il nome utente deve contenere da 3 a 32 caratteri.",
+      "passwordLength": "La password deve contenere da 8 a 32 caratteri.",
+      "passwordMatch": "Le password non corrispondono."
+    },
+    "forgot": {
+      "title": "Password dimenticata?",
+      "description": "Inserisci la tua email e ti invieremo un link per reimpostare la password.",
+      "success": "Se esiste un account per questa email, riceverai a breve un link di reimpostazione.",
+      "submit": "Invia link",
+      "back": "Torna al login",
+      "error": "Impossibile inviare l'email di reimpostazione. Riprova più tardi."
+    },
+    "reset": {
+      "title": "Reimposta la password",
+      "invalid": "Questo link di reimpostazione non è valido o è scaduto.",
+      "success": "La password è stata reimpostata. Ora puoi accedere.",
+      "submit": "Reimposta password",
+      "back": "Torna al login",
+      "error": "Impossibile reimpostare la password. Riprova più tardi.",
+      "fields": {
+        "password": {
+          "label": "Nuova password",
+          "placeholder": "Inserisci la nuova password..."
+        },
+        "confirmation": {
+          "label": "Ripeti password",
+          "placeholder": "Ripeti la nuova password..."
+        }
+      }
+    },
     "signin": {
       "title": "Bentornato!",
       "description": "Accedi al tuo account per continuare ad utilizzare {0}!",

@@ -1,9 +1,27 @@
-export const Games = [
-  'RBY', 'GS', 'C', 'RS', 'FRLG', 'EM', 'DP', 'HGSS', 'Pt', 'BW', 'B2W2', 'XY', 'ORAS', 'SM', 'USUM',
-  'LGPE', 'Go', 'SwSh', 'SwSh DLC1 IoA', 'SwSh DLC2 CT', 'PLA', 'SV', 'SV DLC1 TM', 'SV DLC2 ID',
-] as const
+export const generationRegions: Record<number, string> = {
+  1: 'Kanto',
+  2: 'Johto',
+  3: 'Hoenn',
+  4: 'Sinnoh',
+  5: 'Unova',
+  6: 'Kalos',
+  7: 'Alola',
+  8: 'Galar',
+  9: 'Paldea',
+}
 
-export const Regions = ['Kanto', 'Johto', 'Hoenn', 'Sinnoh', 'Unova', 'Kalos', 'Alola', 'Unknown', 'Galar', 'Hisui', 'Paldea'] as const
+export const homeGameLabels: Record<string, string> = {
+  'brilliant-diamond-shining-pearl': 'Brilliant Diamond / Shining Pearl',
+  'legends-arceus': 'Legends: Arceus',
+  'legends-za': 'Legends: Z-A',
+  'lets-go-pikachu-lets-go-eevee': 'Let\'s Go Pikachu / Let\'s Go Eevee',
+  'scarlet-violet': 'Scarlet / Violet',
+  'sword-shield': 'Sword / Shield',
+}
+
+export function homeGameLabel(slug: string) {
+  return homeGameLabels[slug] ?? slug.replaceAll('-', ' ')
+}
 
 export const GenTitles = [
   '<span style=\'color:#FF1111;\'>{0}</span> - <span style=\'color:#11BB11;\'>{1}</span> - <span style=\'color:#1111FF;\'>{2}</span> - <span style=\'color:#FFD733;\'>{3}</span>',
@@ -16,21 +34,3 @@ export const GenTitles = [
   '<span style=\'color:#00AEEF;\'>{0}</span> - <span style=\'color:#ED1165;\'>{1}</span> - <span style=\'color:#01A4E7;\'>{2}</span> - <span style=\'color:#C584DD;\'>{3}</span> - <span style=\'color:#CECDBE;\'>{4}</span>',
   '<span style=\'color:#D90D19;\'>{0}</span> - <span style=\'color:#842F8C;\'>{1}</span> - <span style=\'color:#1FE0B4;\'>{2}</span>',
 ] as const
-
-export const OrderOptions = ['National Dex', 'Release', 'Region', 'Generation', 'Alphabetical'] as const
-export type Order = typeof OrderOptions[number]
-
-export const FormsPositions = ['Hidden', 'Near the original', 'After everything'] as const
-export type Position = typeof FormsPositions[number]
-
-export const VariantsOptions = ['Generic', 'Regional', 'Gender', 'Unown', 'Vivillon', 'Alcremie', 'Furfrou Styles', 'Special Ability', 'Events'] as const
-export type Variant = typeof VariantsOptions[number]
-
-export const TransformsOptions = ['Generic', 'Mega Evolution', 'Gigantamax', 'Fusions', 'Primal Reversion', 'Eternamax'] as const
-export type Transform = typeof TransformsOptions[number]
-
-export const SpecialsOptions = ['Totem', 'Titan', 'Arceus', 'Silvally', 'Partner LGPE', 'Eternal Flower', 'Stuck'] as const
-export type Special = typeof SpecialsOptions[number]
-
-export const QuestSpriteTypes = ['Icon', 'Model', 'Shiny Model'] as const
-export type QuestSpriteType = typeof QuestSpriteTypes[number]

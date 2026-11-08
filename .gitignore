@@ -22,6 +22,10 @@ service-account.json
 
 # Local env files
 .env
-.env.*
-!.env.example
 .wrangler
+.dev.vars
+
+# Void
+.void
+.void-wrangler.jsonc
+server/middleware/__void-dev-trigger.ts

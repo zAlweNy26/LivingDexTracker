@@ -1,23 +1,79 @@
 import { z } from 'zod'
 
-export const signUpSchema = z.object({
-  email: z.string().email(),
-  username: z.string().min(3).max(32),
-  password: z.string().min(8).max(32),
-  passwordConfirmation: z.string().min(8).max(32),
-}).refine(data => data.password === data.passwordConfirmation, {
-  path: ['passwordConfirmation'],
-  params: {
-    i18n: 'errors.auth.notMatch',
-  },
-})
+type Translate = (key: string) => string
 
-export type SignUpSchema = z.infer<typeof signUpSchema>
+export function makeSignUpSchema(t: Translate) {
+  return z.object({
+    email: z.email({
+      error: t('auth.errors.email'),
+    }),
+    username: z.string()
+      .min(3, {
+        error: t('auth.errors.usernameLength'),
+      })
+      .max(32, {
+        error: t('auth.errors.usernameLength'),
+      }),
+    password: z.string()
+      .min(8, {
+        error: t('auth.errors.passwordLength'),
+      })
+      .max(32, {
+        error: t('auth.errors.passwordLength'),
+      }),
+    passwordConfirmation: z.string()
+      .min(8, {
+        error: t('auth.errors.passwordLength'),
+      })
+      .max(32, {
+        error: t('auth.errors.passwordLength'),
+      }),
+  }).refine(data => data.password === data.passwordConfirmation, {
+    path: ['passwordConfirmation'],
+    error: t('auth.errors.passwordMatch'),
+  })
+}
 
-export const signInSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(8).max(32),
-  rememberMe: z.boolean().default(false),
-})
+export type SignUpSchema = z.infer<ReturnType<typeof makeSignUpSchema>>
 
-export type SignInSchema = z.infer<typeof signInSchema>
+export function makeSignInSchema(t: Translate) {
+  return z.object({
+    email: z.email({
+      error: t('auth.errors.email'),
+    }),
+    password: z.string()
+      .min(8, {
+        error: t('auth.errors.passwordLength'),
+      })
+      .max(32, {
+        error: t('auth.errors.passwordLength'),
+      }),
+    rememberMe: z.boolean().default(false),
+  })
+}
+
+export type SignInSchema = z.infer<ReturnType<typeof makeSignInSchema>>
+
+export function makeResetPasswordSchema(t: Translate) {
+  return z.object({
+    password: z.string()
+      .min(8, {
+        error: t('auth.errors.passwordLength'),
+      })
+      .max(32, {
+        error: t('auth.errors.passwordLength'),
+      }),
+    passwordConfirmation: z.string()
+      .min(8, {
+        error: t('auth.errors.passwordLength'),
+      })
+      .max(32, {
+        error: t('auth.errors.passwordLength'),
+      }),
+  }).refine(data => data.password === data.passwordConfirmation, {
+    path: ['passwordConfirmation'],
+    error: t('auth.errors.passwordMatch'),
+  })
+}
+
+export type ResetPasswordSchema = z.infer<ReturnType<typeof makeResetPasswordSchema>>

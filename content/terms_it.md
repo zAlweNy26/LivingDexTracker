@@ -1,3 +1,8 @@
+---
+title: LivingDex Tracker
+owner: zAlweNy26
+---
+
 # Termini e Condizioni
 
 ## 1. Utilizzo dell'App
@@ -22,7 +27,7 @@ Agli utenti è vietato pubblicare o trasmettere attraverso il sito o il servizio
 
 ## 2. Dati e Privacy
 
-- Raccogliamo e trattiamo dati personali e agricoli in conformità alla nostra [**Informativa sulla Privacy**](/privacy).
+- Raccogliamo e trattiamo dati personali in conformità alla nostra [**Informativa sulla Privacy**](/privacy).
 - L'utente garantisce che i dati inseriti sono accurati e che detiene i diritti necessari per condividerli.
 
 ## 3. Proprietà Intellettuale
@@ -34,7 +39,6 @@ Agli utenti è vietato pubblicare o trasmettere attraverso il sito o il servizio
 
 - L'App è fornita "così com'è". Non garantiamo che sia sempre disponibile, sicura o priva di errori.
 - Non siamo responsabili per eventuali danni diretti, indiretti o consequenziali derivanti dall'uso dell'App.
-- L'utente è l'unico responsabile delle decisioni agricole basate sui dati forniti dall'App.
 - Il Proprietario non sarà responsabile di alcun danno diretto, indiretto, incidentale, consequenziale o speciale derivante da o in connessione con l'uso dei servizi o del contenuto del sito web.
 
 ## 5. Modifiche e Interruzione del Servizio

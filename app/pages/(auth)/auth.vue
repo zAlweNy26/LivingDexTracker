@@ -10,6 +10,8 @@ definePageMeta({
 const { t } = useI18n()
 const { signUp, signIn } = useAuth()
 const { title } = useAppConfig()
+const signUpSchema = computed(() => makeSignUpSchema(key => t(key)))
+const signInSchema = computed(() => makeSignInSchema(key => t(key)))
 const upState = reactive<Partial<SignUpSchema>>({})
 const inState = reactive<Partial<SignInSchema>>({})
 const swapAuth = ref(true)
@@ -18,14 +20,32 @@ const inForm = useTemplateRef('inForm')
 
 function checkStrength(str: string) {
   const requirements = [
-    { regex: /.{8,}/, text: t('auth.signup.fields.password.requirements.length') },
-    { regex: /\d/, text: t('auth.signup.fields.password.requirements.number') },
-    { regex: /[a-z]/, text: t('auth.signup.fields.password.requirements.lowercase') },
-    { regex: /[A-Z]/, text: t('auth.signup.fields.password.requirements.uppercase') },
-    { regex: /[!@#$%^&*(),.?":{}|<>]/, text: t('auth.signup.fields.password.requirements.special') },
+    {
+      regex: /.{8,}/,
+      text: t('auth.signup.fields.password.requirements.length'),
+    },
+    {
+      regex: /\d/,
+      text: t('auth.signup.fields.password.requirements.number'),
+    },
+    {
+      regex: /[a-z]/,
+      text: t('auth.signup.fields.password.requirements.lowercase'),
+    },
+    {
+      regex: /[A-Z]/,
+      text: t('auth.signup.fields.password.requirements.uppercase'),
+    },
+    {
+      regex: /[!@#$%^&*(),.?":{}|<>]/,
+      text: t('auth.signup.fields.password.requirements.special'),
+    },
   ]
 
-  return requirements.map(req => ({ met: req.regex.test(str), text: req.text }))
+  return requirements.map(req => ({
+    met: req.regex.test(str),
+    text: req.text,
+  }))
 }
 
 const passwordStrength = computed(() => checkStrength(upState.password || ''))
@@ -95,8 +115,10 @@ async function signInUser(event: FormSubmitEvent<SignInSchema>) {
           <p class="text-sm text-center md:hidden">
             <span>{{ $t('auth.signin.help') }}</span>
             <br>
-            <span class="font-semibold cursor-pointer text-primary-500 hover:text-primary-400 hover:dark:text-primary-600"
-                  @click="switchAuth()">{{ $t('auth.signin.now') }}</span>
+            <button type="button" class="font-semibold cursor-pointer text-primary-500 hover:text-primary-400 hover:dark:text-primary-600"
+                    @click="switchAuth()">
+              {{ $t('auth.signin.now') }}
+            </button>
           </p>
           <div class="flex gap-4">
             <UButton icon="i-logo-google" square size="lg" variant="soft" loadingAuto class="rounded-full p-3" @click="signSocial('google')" />
@@ -127,8 +149,10 @@ async function signInUser(event: FormSubmitEvent<SignInSchema>) {
           <p class="text-sm text-center md:hidden">
             <span>{{ $t('auth.signup.help') }}</span>
             <br>
-            <span class="font-semibold cursor-pointer text-primary-500 hover:text-primary-400 hover:dark:text-primary-600"
-                  @click="switchAuth()">{{ $t('auth.signup.now') }}</span>
+            <button type="button" class="font-semibold cursor-pointer text-primary-500 hover:text-primary-400 hover:dark:text-primary-600"
+                    @click="switchAuth()">
+              {{ $t('auth.signup.now') }}
+            </button>
           </p>
           <div class="flex gap-4">
             <UButton icon="i-logo-google" square size="lg" variant="soft" loadingAuto class="rounded-full p-3" @click="signSocial('google')" />

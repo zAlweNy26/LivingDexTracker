@@ -26,7 +26,9 @@
     "boxes": "Dex Boxes",
     "faqs": "FAQs",
     "games": "Other Games",
-    "auth": "Log in"
+    "auth": "Log in",
+    "forgot": "Forgot Password",
+    "reset-password": "Reset Password"
   },
   "footer": {
     "copyright": "Copyright © 2023-{0} {1} - All Rights Reserved",
@@ -72,6 +74,11 @@
     "search": "Search a Pokémon...",
     "onlySprites": "Show only sprites",
     "generation": "Gen. {0}",
+    "loading": "Loading Pokémon data...",
+    "loadError": "Could not load the Pokémon data.",
+    "forms": "Forms ({0})",
+    "shinyLocked": "Shiny locked",
+    "availableIn": "Available in",
     "games": {
       "1": "Red , Green , Blue , Yellow",
       "2": "Gold , Silver , Crystal",
@@ -89,6 +96,38 @@
     "chineseExclusives": "Chinese Exclusives"
   },
   "auth": {
+    "errors": {
+      "email": "Enter a valid email address.",
+      "usernameLength": "The username must be between 3 and 32 characters long.",
+      "passwordLength": "The password must be between 8 and 32 characters long.",
+      "passwordMatch": "Passwords do not match."
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "description": "Enter your email address and we will send you a link to reset your password.",
+      "success": "If an account exists for that email, a reset link is on its way.",
+      "submit": "Send reset link",
+      "back": "Back to login",
+      "error": "Could not send the reset email. Please try again later."
+    },
+    "reset": {
+      "title": "Reset your password",
+      "invalid": "This reset link is invalid or has expired.",
+      "success": "Your password has been reset. You can now log in.",
+      "submit": "Reset password",
+      "back": "Back to login",
+      "error": "Could not reset your password. Please try again later.",
+      "fields": {
+        "password": {
+          "label": "New password",
+          "placeholder": "Enter your new password..."
+        },
+        "confirmation": {
+          "label": "Repeat password",
+          "placeholder": "Repeat your new password..."
+        }
+      }
+    },
     "signin": {
       "title": "Welcome back!",
       "description": "Log in to your account to continue using {0}!",
