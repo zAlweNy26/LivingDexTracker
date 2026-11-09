@@ -130,6 +130,11 @@ export default defineNuxtConfig({
 
   security: {
     nonce: true,
+    headers: {
+      contentSecurityPolicy: {
+        'img-src': ['\'self\'', 'data:', 'https://images.homedex.danyalwe.me'],
+      },
+    },
   },
 
   i18n: {
