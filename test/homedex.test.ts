@@ -1,118 +1,51 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { cached } from '../server/utils/cache'
 
-vi.mock('void/env', () => ({
-  env: {
-    HOMEDEX_API_URL: 'https://homedex.test',
-  },
-}))
-
-vi.mock('void/kv', () => ({
-  kv: {
-    get: vi.fn(),
-    put: vi.fn(),
-  },
-}))
-
-const { createHomedexService } = await import('../server/utils/homedex')
-
-function createCache() {
+const { kv, store } = vi.hoisted(() => {
   const store = new Map<string, unknown>()
 
   return {
-    get: vi.fn(async <T>(key: string) => (store.get(key) as T | undefined) ?? null),
-    put: vi.fn(async (key: string, value: unknown) => {
-      store.set(key, value)
-    }),
+    store,
+    kv: {
+      get: vi.fn(async (key: string) => store.get(key) ?? null),
+      put: vi.fn(async (key: string, value: unknown) => {
+        store.set(key, value)
+      }),
+    },
   }
-}
+})
 
-function createFetcher(total = 1025) {
-  return vi.fn(async (url: string, options?: { query?: Record<string, string | number> }) => {
-    const offset = Number(options?.query?.offset ?? 0)
-    const limit = Number(options?.query?.limit ?? 100)
-    const count = Math.min(limit, total - offset)
+vi.mock('void/kv', () => ({ kv }))
 
-    return {
-      data: Array.from({ length: count }, (_, index) => ({
-        ndex: offset + index + 1,
-        slug: `pokemon-${offset + index + 1}`,
-        generation: 1,
-        name: { en: `Pokemon ${offset + index + 1}` },
-        types: ['normal'],
-        depositable: true,
-        sprites: { 256: `https://images.example/${offset + index + 1}.webp` },
-      })),
-      meta: { total, limit, offset },
-    }
-  })
-}
-
-describe('homedex service', () => {
-  it('aggregates all species in 11 calls and reuses the cache', async () => {
-    const fetcher = createFetcher()
-    const cache = createCache()
-    const service = createHomedexService({
-      apiUrl: 'https://homedex.test/',
-      fetcher: fetcher as never,
-      cache,
-    })
-
-    const first = await service.getSpecies()
-
-    expect(first).toHaveLength(1025)
-    expect(first[0]?.ndex).toBe(1)
-    expect(first.at(-1)?.ndex).toBe(1025)
-    expect(fetcher).toHaveBeenCalledTimes(11)
-    expect(cache.put).toHaveBeenCalledTimes(1)
-
-    const second = await service.getSpecies()
-
-    expect(second).toHaveLength(1025)
-    expect(fetcher).toHaveBeenCalledTimes(11)
+describe('homedex cache', () => {
+  beforeEach(() => {
+    store.clear()
+    vi.clearAllMocks()
   })
 
-  it('caches detail responses by ndex', async () => {
-    const fetcher = createFetcher()
-    const cache = createCache()
-    const service = createHomedexService({
-      apiUrl: 'https://homedex.test',
-      fetcher: fetcher as never,
-      cache,
-    })
+  it('loads a value once and reuses it', async () => {
+    const loader = vi.fn().mockResolvedValue([
+      { ndex: 1 },
+    ])
 
-    const detail = {
-      ndex: 25,
-      slug: 'pikachu',
-      generation: 1,
-      name: { en: 'Pikachu' },
-      types: ['electric'],
-      depositable: true,
-      sprites: { 256: 'pikachu.webp' },
-      category: { en: 'Mouse' },
-      catchRate: 190,
-      baseFriendship: 50,
-      genderRate: 1,
-      eggCycles: 10,
-      isLegendary: false,
-      isMythical: false,
-      isBaby: false,
-      isSubLegendary: false,
-      isUltraBeast: false,
-      isParadox: false,
-      hasGenderDifferences: true,
-      formsSwitchable: false,
-      growthRate: 'medium',
-      color: 'yellow',
-      shape: 'quadruped',
-      habitat: 'forest',
-      eggGroups: ['field', 'fairy'],
-      forms: [],
-    }
+    await expect(cached('test:key', loader, 60)).resolves.toEqual([
+      { ndex: 1 },
+    ])
+    await expect(cached('test:key', loader, 60)).resolves.toEqual([
+      { ndex: 1 },
+    ])
 
-    fetcher.mockResolvedValueOnce(detail)
+    expect(loader).toHaveBeenCalledTimes(1)
+    expect(kv.put).toHaveBeenCalledWith('test:key', [
+      { ndex: 1 },
+    ], { ttl: 60 })
+  })
 
-    await expect(service.getDetail(25)).resolves.toEqual(detail)
-    await expect(service.getDetail(25)).resolves.toEqual(detail)
-    expect(fetcher).toHaveBeenCalledTimes(1)
+  it('keeps cached values per key', async () => {
+    await cached('detail:1', async () => ({ ndex: 1 }))
+    await cached('detail:2', async () => ({ ndex: 2 }))
+
+    await expect(cached('detail:1', async () => ({ ndex: 99 }))).resolves.toEqual({ ndex: 1 })
+    await expect(cached('detail:2', async () => ({ ndex: 99 }))).resolves.toEqual({ ndex: 2 })
   })
 })

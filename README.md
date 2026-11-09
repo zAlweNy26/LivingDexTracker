@@ -13,7 +13,7 @@ Idea and Creative Lead by [FedeDC512](https://github.com/FedeDC512) 🦎
 - [Nuxt UI 4](https://ui.nuxt.com) and Tailwind CSS 4
 - [Better Auth](https://better-auth.com) with email/password and social login
 - [Void](https://void.cloud) for Cloudflare Workers, D1, KV, and email delivery
-- [Homedex](https://homedex.danyalwe.me/docs) as the public Pokémon data source
+- [Homedex](https://homedex.danyalwe.me/docs) as the public Pokémon data source, consumed through a generated OpenAPI client
 
 ## Setup
 

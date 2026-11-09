@@ -1,15 +1,23 @@
 <script lang="ts" setup>
-import type { PokedexEntry } from '#shared/utils/pokedex'
+import type { PokedexEntry, PokedexGeneration } from '#shared/utils/pokedex'
+import { formatRegionName } from '#shared/utils/pokedex'
 
-const { t, locale } = useI18n()
+const { locale } = useI18n()
 const { data: pokJson, refresh } = useLazyFetch<PokedexEntry[]>('/api/pokedex', {
   query: { locale: locale.value },
   default: () => [] as PokedexEntry[],
 })
+const { data: generations, refresh: refreshGenerations } = useLazyFetch<PokedexGeneration[]>('/api/generations', {
+  query: { locale: locale.value },
+  default: () => [] as PokedexGeneration[],
+})
 
 const onlySprites = ref(false), searchText = ref('')
 
-watch(locale, () => refresh())
+watch(locale, () => {
+  refresh()
+  refreshGenerations()
+})
 
 const pokGens = computed(() => {
   const groups: Record<number, PokedexEntry[]> = {}
@@ -23,12 +31,18 @@ const searchFilter = computed(() => {
   return pokJson.value.filter(v => v.name.toLowerCase().includes(searchText.value.toLowerCase()))
 })
 
-function replaceGenTitle(gen: number) {
-  const title = GenTitles[gen - 1]
-  const games = t(`pokedex.games.${gen}`).split(' , ')
-  return title?.replace(/\{(\d+)\}/g, (match, index) => games[index] !== undefined
-    ? games[index]
-    : match)
+const generationsById = computed(() => new Map(generations.value.map(generation => [generation.id, generation])))
+
+function generationGames(gen: number) {
+  return generationsById.value.get(gen)?.games ?? []
+}
+
+function generationLabel(gen: number) {
+  const generation = generationsById.value.get(gen)
+
+  if (!generation) return ''
+
+  return `${formatRegionName(generation.region)} (${generation.debut})`
 }
 </script>
 
@@ -60,8 +74,18 @@ function replaceGenTitle(gen: number) {
             trailingIcon: 'group-data-[state=open]:rotate-180 transition-transform duration-200',
           }">
             <div class="flex flex-col items-start">
-              <div class="game-title text-xl font-bold"
-                   v-html="`${$t('pokedex.generation', [Number(i)])}: ${replaceGenTitle(Number(i))}`" />
+              <div class="game-title text-xl font-bold">
+                {{ $t('pokedex.generation', [Number(i)]) }}:
+                <template v-if="generationGames(Number(i)).length">
+                  <template v-for="(game, gameIndex) in generationGames(Number(i))" :key="`gen_${i}_game_${game.slug}`">
+                    <span v-if="gameIndex > 0"> - </span>
+                    <span :style="{ color: game.color }">{{ game.name }}</span>
+                  </template>
+                </template>
+                <template v-else>
+                  {{ generationLabel(Number(i)) }}
+                </template>
+              </div>
               <div class="text-sm flex items-center gap-1 font-medium">
                 <span>{{ $t('total.pokemon', [gen.length]) }}</span>
                 <UIcon name="i-tabler-pokeball" class="size-4" />

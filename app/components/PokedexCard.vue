@@ -1,5 +1,6 @@
 <script lang="ts" setup>
-import type { PokedexDetail } from '#shared/utils/pokedex'
+import type { PokedexDetail, PokedexGeneration } from '#shared/utils/pokedex'
+import { formatRegionName } from '#shared/utils/pokedex'
 
 const props = defineProps<{
   ndex: number
@@ -12,8 +13,19 @@ const { data: pokemon, pending, error } = useLazyFetch<PokedexDetail | null>(`/a
   query: { locale: locale.value },
   default: () => null,
 })
+const { data: generations } = useLazyFetch<PokedexGeneration[]>('/api/generations', {
+  default: () => [] as PokedexGeneration[],
+})
 
 const defaultForm = computed(() => pokemon.value?.forms.find(form => form.isDefault) ?? pokemon.value?.forms[0])
+
+const generationLabel = computed(() => {
+  const generation = generations.value.find(item => item.id === pokemon.value?.generation)
+
+  if (!generation) return ''
+
+  return `${formatRegionName(generation.region)} (${generation.debut})`
+})
 
 const sprite = computed(() => {
   if (!pokemon.value) return null
@@ -31,7 +43,7 @@ const sprite = computed(() => {
           <div class="flex items-center gap-2">
             <UBadge color="neutral" :label="`#${pokemon.ndex}`" />
             <UBadge color="neutral" variant="subtle" :label="$t('pokedex.generation', [pokemon.generation])" />
-            <UBadge color="neutral" variant="subtle" :label="generationRegions[pokemon.generation] ?? ''" />
+            <UBadge color="neutral" variant="subtle" :label="generationLabel" />
           </div>
           <p class="text-lg">
             {{ pokemon.name }}

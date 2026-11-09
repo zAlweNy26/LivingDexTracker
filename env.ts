@@ -13,7 +13,5 @@ export default defineEnv({
   MICROSOFT_CLIENT_ID: string().optional(),
   MICROSOFT_CLIENT_SECRET: string().optional(),
 
-  HOMEDEX_API_URL: url().default('https://homedex.danyalwe.me'),
-
   NUXT_APP_SECRET: string().optional(),
 })

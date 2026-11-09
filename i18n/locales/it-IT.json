@@ -78,18 +78,7 @@
     "loadError": "Impossibile caricare i dati del Pokémon.",
     "forms": "Forme ({0})",
     "shinyLocked": "Shiny bloccato",
-    "availableIn": "Disponibile in",
-    "games": {
-      "1": "Rosso , Verde , Blu , Giallo",
-      "2": "Oro , Argento , Cristallo",
-      "3": "Rubino , Zaffiro , Rosso Fuoco , Verde Foglia , Smeraldo",
-      "4": "Diamante , Perla , Platino , HeartGold , SoulSilver",
-      "5": "Nero , Bianco , Nero 2 , Bianco 2",
-      "6": "X , Y , Rubino Omega , Zaffiro Alpha",
-      "7": "Sole , Luna , Ultrasole , Ultraluna , Let's Go Pikachu , Let's Go Eevee",
-      "8": "Spada , Scudo , Diamante Lucente , Perla Splendente , Leggende: Arceus",
-      "9": "Scarlatto , Violetto , Leggende: Z-A"
-    }
+    "availableIn": "Disponibile in"
   },
   "quest": {
     "chineseNames": "Nomi cinesi",

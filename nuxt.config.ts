@@ -39,6 +39,7 @@ export default defineNuxtConfig({
     '@nuxtjs/seo',
     '@nuxt/ui',
     '@nuxt/content',
+    'nuxt-open-fetch',
     '@nuxt/eslint',
     '@compodium/nuxt',
     'nuxt-vitalizer',
@@ -94,6 +95,15 @@ export default defineNuxtConfig({
     },
     experimental: {
       sqliteConnector: 'native',
+    },
+  },
+
+  openFetch: {
+    clients: {
+      homedex: {
+        baseURL: 'https://homedex.danyalwe.me',
+        schema: 'https://homedex.danyalwe.me/openapi.json',
+      },
     },
   },
 

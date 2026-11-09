@@ -78,18 +78,7 @@
     "loadError": "Could not load the Pokémon data.",
     "forms": "Forms ({0})",
     "shinyLocked": "Shiny locked",
-    "availableIn": "Available in",
-    "games": {
-      "1": "Red , Green , Blue , Yellow",
-      "2": "Gold , Silver , Crystal",
-      "3": "Ruby , Sapphire , FireRed , LeafGreen , Emerald",
-      "4": "Diamond , Pearl , Platinum , HeartGold , SoulSilver",
-      "5": "Black , White , Black 2 , White 2",
-      "6": "X , Y , Omega Ruby , Alpha Sapphire",
-      "7": "Sun , Moon , Ultra Sun , Ultra Moon , Let's Go Pikachu , Let's Go Eevee",
-      "8": "Sword , Shield , Brilliant Diamond , Shining Pearl , Legends: Arceus",
-      "9": "Scarlet , Violet , Legends: Z-A"
-    }
+    "availableIn": "Available in"
   },
   "quest": {
     "chineseNames": "Chinese Names",
