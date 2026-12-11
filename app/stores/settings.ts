@@ -3,7 +3,6 @@ import type { Locale } from '#i18n'
 export const useSettingsStore = defineStore('Settings', () => {
   const colorMode = useColorMode()
   const { locale, locales, setLocale, setLocaleCookie } = useI18n()
-  const switchLocalePath = useSwitchLocalePath()
 
   const storage = useLocalStorage<{
     announcer: boolean
@@ -25,9 +24,8 @@ export const useSettingsStore = defineStore('Settings', () => {
   }
 
   const changeLocale = (e: Locale) => {
-    switchLocalePath(e)
     setLocaleCookie(e)
-    setLocale(e)
+    return setLocale(e)
   }
 
   return {

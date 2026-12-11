@@ -23,20 +23,21 @@ export function useAuth() {
     : useState('auth:sessionFetching', () => false)
 
   const fetchSession = async () => {
-    if (sessionFetching.value) {
-      console.log('already fetching session')
-      return
-    }
+    if (sessionFetching.value) return
     sessionFetching.value = true
-    const { data } = await client.getSession({
-      fetchOptions: {
-        headers,
-      },
-    })
-    session.value = data?.session || null
-    user.value = data?.user || null
-    sessionFetching.value = false
-    return data
+    try {
+      const { data } = await client.getSession({
+        fetchOptions: {
+          headers,
+        },
+      })
+      session.value = data?.session || null
+      user.value = data?.user || null
+      return data
+    }
+    finally {
+      sessionFetching.value = false
+    }
   }
 
   if (import.meta.client) {

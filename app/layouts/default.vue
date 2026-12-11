@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import * as locales from '@nuxt/ui/locale'
 import { Slot } from 'reka-ui'
 
-const { locale, t } = useI18n()
+const { t } = useI18n()
 const route = useRoute()
 const error = useError()
 
 const title = useAppConfig().title
-
-const lang = computed(() => locales[locale.value].code)
-const dir = computed(() => locales[locale.value].dir)
 
 const seoTitle = computed(() => {
   const routeName = String(route.name).replace('games-', '')
@@ -20,15 +16,7 @@ const seoTitle = computed(() => {
 })
 
 useHead({
-  htmlAttrs: {
-    lang,
-    dir,
-  },
   link: [
-    {
-      rel: 'canonical',
-      href: () => route.path,
-    },
     {
       rel: 'icon',
       type: 'image/png',
@@ -48,7 +36,6 @@ useSeoMeta({
     : title,
   title: seoTitle,
   description: t('home.description'),
-  ogImage: '/__og-image__/image/og.png',
   twitterTitle: seoTitle,
   twitterDescription: t('home.description'),
   twitterImage: `/logo.webp`,

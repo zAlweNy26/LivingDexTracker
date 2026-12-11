@@ -12,13 +12,13 @@ export function normalizePokedexLocale(locale: string | undefined): PokedexLocal
 
 export type LocalizedNames = Record<string, string | null | undefined>
 
-export type HomedexPokemonListResponse = components['schemas']['pokemon.list']
+export type HomedexPokemonListResponse = components['schemas']['PokemonList']
 export type HomedexPokemonListItem = HomedexPokemonListResponse['data'][number]
-export type HomedexPokemonDetail = components['schemas']['pokemon.detail']
+export type HomedexPokemonDetail = components['schemas']['Pokemon']
 export type HomedexForm = HomedexPokemonDetail['forms'][number]
-export type HomedexGeneration = components['schemas']['reference.generations'][number]
+export type HomedexGeneration = components['schemas']['Generations'][number]
 export type HomedexGameGroup = HomedexGeneration['games'][number]
-export type HomedexGame = components['schemas']['reference.games'][number]
+export type HomedexGame = components['schemas']['Games'][number]
 
 export async function fetchAllPokedexSpecies(
   fetchPage: (limit: number, offset: number) => Promise<HomedexPokemonListResponse>,

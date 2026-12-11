@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import * as locales from '@nuxt/ui/locale'
-
-const { locale, t } = useI18n()
+const { t } = useI18n()
 const route = useRoute()
 const error = useError()
 const title = useAppConfig().title
@@ -22,7 +20,7 @@ defineOgImage('SeoImage', {
 </script>
 
 <template>
-  <UApp :locale="locales[locale]" :tooltip="{ delayDuration: 300 }" :scroll-body="{ margin: false, padding: false }"
+  <UApp :tooltip="{ delayDuration: 300 }" :scroll-body="{ margin: false, padding: false }"
         :toaster="{ duration: 2000, position: 'bottom-right' }">
     <NuxtLayout>
       <NuxtPage />

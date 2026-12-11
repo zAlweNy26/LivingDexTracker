@@ -41,7 +41,6 @@ function createAuth() {
     ...authOptions,
     baseURL: env.BETTER_AUTH_URL,
     secret: env.BETTER_AUTH_SECRET,
-    trustedOrigins: [env.BETTER_AUTH_URL],
     database: drizzleAdapter(db, {
       provider: 'sqlite',
       schema,
@@ -55,12 +54,14 @@ function createAuth() {
         await kv.delete(`_auth:${key}`)
         return value
       },
-      increment: async (key, amount) => {
-        const current = await kv.get<number>(`_auth:${key}`) ?? 0
-        const next = current + amount
-        await kv.put(`_auth:${key}`, next)
-        return next
+      // only used by secondary-storage rate limiting, which KV can't back (no atomic increment, 60s min TTL)
+      increment: () => {
+        throw new Error('[auth] KV secondary storage does not support increment')
       },
+    },
+    // shortcut: per-isolate counters, use `storage: 'database'` (+ auth:generate migration) for global limits
+    rateLimit: {
+      storage: 'memory',
     },
     emailAndPassword: {
       ...authOptions.emailAndPassword,

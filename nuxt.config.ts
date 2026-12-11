@@ -4,7 +4,12 @@ import pkg from './package.json'
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  devtools: { enabled: true },
+  devtools: {
+    enabled: true,
+    timeline: {
+      enabled: true,
+    },
+  },
 
   experimental: {
     typedPages: true,
@@ -28,8 +33,6 @@ export default defineNuxtConfig({
     ],
   },
 
-  ssr: true,
-
   modules: [
     'motion-v/nuxt',
     'nuxt-security',
@@ -42,7 +45,6 @@ export default defineNuxtConfig({
     'nuxt-open-fetch',
     '@nuxt/eslint',
     '@compodium/nuxt',
-    'nuxt-vitalizer',
   ],
 
   runtimeConfig: {
@@ -56,10 +58,6 @@ export default defineNuxtConfig({
   },
 
   css: ['~/assets/main.css'],
-
-  future: {
-    compatibilityVersion: 4,
-  },
 
   compatibilityDate: '2026-11-08',
 
@@ -131,15 +129,12 @@ export default defineNuxtConfig({
 
   seo: {
     redirectToCanonicalSiteUrl: true,
-    debug: process.env.NODE_ENV === 'development',
-  },
-
-  vitalizer: {
-    disablePrefetchLinks: true,
   },
 
   security: {
     nonce: true,
+    // its esbuild `drop` is ignored by Vite 8 (oxc) and only prints a warning
+    removeLoggers: false,
     headers: {
       contentSecurityPolicy: {
         'img-src': ['\'self\'', 'data:', 'https://images.homedex.danyn.dev'],
@@ -211,11 +206,6 @@ export default defineNuxtConfig({
     experimental: {
       openAPI: true,
     },
-    routeRules: {
-      '/_nuxt/**': {
-        headers: { 'cache-control': `public,max-age=${60 * 60 * 24 * 7},s-maxage=${60 * 60 * 24 * 7}` },
-      },
-    },
   },
 
   routeRules: {
@@ -225,21 +215,8 @@ export default defineNuxtConfig({
   },
 
   $development: {
-    devtools: {
-      enabled: true,
-      timeline: {
-        enabled: true,
-      },
-    },
     seo: {
       debug: true,
-    },
-  },
-
-  $production: {
-    debug: false,
-    devtools: {
-      enabled: false,
     },
   },
 
