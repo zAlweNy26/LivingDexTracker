@@ -5,7 +5,7 @@ export default defineConfig({
     casing: 'snake_case',
   },
   email: {
-    from: 'LivingDex <noreply@mail.danyalwe.me>',
+    from: 'LivingDex <noreply@mail.danyn.dev>',
   },
   worker: {
     compatibility_date: '2026-11-08',
@@ -15,7 +15,7 @@ export default defineConfig({
     name: 'livingdex-tracker',
     routes: [
       {
-        pattern: 'livingdex.danyalwe.me',
+        pattern: 'livingdex.danyn.dev',
         custom_domain: true,
       },
     ],

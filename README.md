@@ -13,7 +13,7 @@ Idea and Creative Lead by [FedeDC512](https://github.com/FedeDC512) 🦎
 - [Nuxt UI 4](https://ui.nuxt.com) and Tailwind CSS 4
 - [Better Auth](https://better-auth.com) with email/password and social login
 - [Void](https://void.cloud) for Cloudflare Workers, D1, KV, and email delivery
-- [Homedex](https://homedex.danyalwe.me/docs) as the public Pokémon data source, consumed through a generated OpenAPI client
+- [Homedex](https://homedex.danyn.dev/docs) as the public Pokémon data source, consumed through a generated OpenAPI client
 
 ## Setup
 
@@ -29,7 +29,7 @@ Create a local `.env` with the required values. Void reads local values from thi
 BETTER_AUTH_URL=http://localhost:3000
 BETTER_AUTH_SECRET=replace-me
 NUXT_APP_SECRET=replace-me
-HOMEDEX_API_URL=https://homedex.danyalwe.me
+HOMEDEX_API_URL=https://homedex.danyn.dev
 ```
 
 Optional social login providers use `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`, `FACEBOOK_CLIENT_ID`/`FACEBOOK_CLIENT_SECRET`, and `MICROSOFT_CLIENT_ID`/`MICROSOFT_CLIENT_SECRET`.
@@ -97,7 +97,7 @@ bun run deploy
 
 After the first successful deploy, commit `void.lock.json` so CI and future deploys reuse the provisioned resources.
 
-The production deployment is available at <https://livingdex.danyalwe.me>.
+The production deployment is available at <https://livingdex.danyn.dev>.
 
 The CI workflow runs lint, typecheck, and tests on every pull request. Pushes to `main` sync the production secrets and deploy automatically when the repository secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `BETTER_AUTH_SECRET`, `NUXT_APP_SECRET`, and `PAGESPEED_TOKEN` are configured.
 
@@ -113,7 +113,7 @@ The CI workflow runs lint, typecheck, and tests on every pull request. Pushes to
 
 Pokémon names, sprites, and related data are property of Nintendo, Creatures Inc., and GAME FREAK inc.
 
-Pokémon data is provided by [Homedex](https://homedex.danyalwe.me/docs) under the [CC BY-NC-SA 2.5](https://creativecommons.org/licenses/by-nc-sa/2.5/) licence. LivingDex Tracker is a non-commercial fan project and is not affiliated with The Pokémon Company.
+Pokémon data is provided by [Homedex](https://homedex.danyn.dev/docs) under the [CC BY-NC-SA 2.5](https://creativecommons.org/licenses/by-nc-sa/2.5/) licence. LivingDex Tracker is a non-commercial fan project and is not affiliated with The Pokémon Company.
 
 ## License
 

@@ -101,8 +101,8 @@ export default defineNuxtConfig({
   openFetch: {
     clients: {
       homedex: {
-        baseURL: 'https://homedex.danyalwe.me',
-        schema: 'https://homedex.danyalwe.me/openapi.json',
+        baseURL: 'https://homedex.danyn.dev',
+        schema: 'https://homedex.danyn.dev/openapi.json',
       },
     },
   },
@@ -125,7 +125,7 @@ export default defineNuxtConfig({
   },
 
   site: {
-    url: 'https://livingdex.danyalwe.me',
+    url: 'https://livingdex.danyn.dev',
     name: 'LivingDex Tracker',
   },
 
@@ -142,13 +142,13 @@ export default defineNuxtConfig({
     nonce: true,
     headers: {
       contentSecurityPolicy: {
-        'img-src': ['\'self\'', 'data:', 'https://images.homedex.danyalwe.me'],
+        'img-src': ['\'self\'', 'data:', 'https://images.homedex.danyn.dev'],
       },
     },
   },
 
   i18n: {
-    baseUrl: 'https://livingdex.danyalwe.me',
+    baseUrl: 'https://livingdex.danyn.dev',
     experimental: {
       typedPages: true,
       typedOptionsAndMessages: 'default',

@@ -48,7 +48,7 @@ We do not use advertising or third-party analytics cookies.
 
 - **Cloudflare** hosts the App, database, and email delivery. Requests and stored data are processed on Cloudflare infrastructure.
 - **Google, Microsoft, and Facebook** handle social login when you choose those options.
-- **Homedex** (`homedex.danyalwe.me`) provides Pokémon data and images. Requests to Homedex are made by our server and do not include your personal data.
+- **Homedex** (`homedex.danyn.dev`) provides Pokémon data and images. Requests to Homedex are made by our server and do not include your personal data.
 
 Each provider processes data under its own privacy policy.
 

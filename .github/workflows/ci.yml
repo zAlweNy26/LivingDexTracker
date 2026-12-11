@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: https://livingdex.danyalwe.me
+      url: https://livingdex.danyn.dev
     permissions:
       contents: read
       id-token: write
@@ -60,7 +60,7 @@ jobs:
 
       - name: Sync production secrets
         run: |
-          printf 'BETTER_AUTH_URL=https://livingdex.danyalwe.me\nBETTER_AUTH_SECRET=%s\nNUXT_APP_SECRET=%s\n' \
+          printf 'BETTER_AUTH_URL=https://livingdex.danyn.dev\nBETTER_AUTH_SECRET=%s\nNUXT_APP_SECRET=%s\n' \
             "$BETTER_AUTH_SECRET" "$NUXT_APP_SECRET" > "$RUNNER_TEMP/void-secrets.env"
           bunx void secret sync "$RUNNER_TEMP/void-secrets.env" --yes
         env:
@@ -87,4 +87,4 @@ jobs:
           base: ''
           plugin_pagespeed: yes
           plugin_pagespeed_token: ${{ secrets.PAGESPEED_TOKEN }}
-          plugin_pagespeed_url: https://livingdex.danyalwe.me
+          plugin_pagespeed_url: https://livingdex.danyn.dev

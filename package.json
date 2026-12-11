@@ -21,7 +21,7 @@
     "deploy": "void deploy --platform cloudflare --require-email",
     "prepare:void": "void prepare",
     "changelog": "changelogen --release",
-    "lighthouse": "unlighthouse --site livingdex.danyalwe.me",
+    "lighthouse": "unlighthouse --site livingdex.danyn.dev",
     "ci": "bun run lint && bun run typecheck && bun run test",
     "test": "vitest --run",
     "test:watch": "vitest",

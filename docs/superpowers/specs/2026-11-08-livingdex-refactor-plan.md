@@ -10,10 +10,10 @@ Branch: `nuxt-refactor`
 - Upgrade all dependencies to current compatible versions.
 - Move deployment from NuxtHub to **Void** (`void` package, void.cloud) on Cloudflare.
 - Use **TypeScript `^6.0.2`**; TypeScript 7 breaks `vue-tsc`/`nuxi typecheck`.
-- Replace public Pokédex JSON/sprites with the **homedex API** (`https://homedex.danyalwe.me`), proxied and cached through Nitro + Void KV.
+- Replace public Pokédex JSON/sprites with the **homedex API** (`https://homedex.danyn.dev`), proxied and cached through Nitro + Void KV.
 - Keep game JSON and game sprites: Conquest, Quest, Magikarp Jump.
 - Fresh D1 migration history; no production data to preserve.
-- Production hostname: `https://livingdex.danyalwe.me`; worker name `livingdex-tracker`.
+- Production hostname: `https://livingdex.danyn.dev`; worker name `livingdex-tracker`.
 - Keep `@nuxtjs/seo`, `nuxt-security`, `nuxt-vitalizer`, `@compodium/nuxt`, and `@nuxt/content`.
 - Wire Terms/Privacy through Nuxt Content, draft English Privacy, fall back to English for missing locales.
 - Keep the pagespeed badge/job, updated to the new URL.
@@ -40,13 +40,13 @@ Add:
 
 - **`void.config.ts`**
   - `database: { casing: 'snake_case' }`
-  - `email: { from: 'LivingDex <noreply@mail.danyalwe.me>' }`
+  - `email: { from: 'LivingDex <noreply@mail.danyn.dev>' }`
   - `worker: { compatibility_date: '2026-11-08', compatibility_flags: ['nodejs_compat', 'nodejs_als'] }`
-  - `cloudflare: { name: 'livingdex-tracker', routes: [{ pattern: 'livingdex.danyalwe.me', custom_domain: true }] }`
+  - `cloudflare: { name: 'livingdex-tracker', routes: [{ pattern: 'livingdex.danyn.dev', custom_domain: true }] }`
 - **`env.ts`** using `defineEnv` from `void/env`
   - `BETTER_AUTH_URL`, `BETTER_AUTH_SECRET`
   - `GOOGLE_*`, `FACEBOOK_*`, `MICROSOFT_*` OAuth pairs
-  - `HOMEDEX_API_URL` with default `https://homedex.danyalwe.me`
+  - `HOMEDEX_API_URL` with default `https://homedex.danyn.dev`
 - **`nuxt.config.ts`**
   - `alias['@schema'] = resolve(import.meta.dirname, 'db/schema.ts')`
   - `nitro.preset = 'cloudflare_module'`
@@ -160,7 +160,7 @@ Rewrite `.github/workflows/nuxthub.yml` as `.github/workflows/ci.yml`:
 
 - **PR**: checkout, setup Bun, `bun install --frozen-lockfile`, `bunx void prepare`, `bun run lint`, `bun run typecheck`, `bun run test`.
 - **Push to main**: the same checks, then `bunx void deploy --platform cloudflare --require-email` with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-- **Pagespeed job**: keep `lowlighter/metrics`, update URL to `https://livingdex.danyalwe.me`, keep `PAGESPEED_TOKEN`.
+- **Pagespeed job**: keep `lowlighter/metrics`, update URL to `https://livingdex.danyn.dev`, keep `PAGESPEED_TOKEN`.
 - Remove `nuxt-hub/action`.
 - Update the `lighthouse` script URL.
 - Document local prerequisites: `void auth login`, `void cloudflare login`, `void email setup --platform cloudflare`, `void secret put` for app secrets, then commit `void.lock.json`.
@@ -188,7 +188,7 @@ Rewrite `.github/workflows/nuxthub.yml` as `.github/workflows/ci.yml`:
 
 ## 12. Assumptions and risks to confirm
 
-- `danyalwe.me` is in the same Cloudflare account; Workers Paid and Email Sending onboarding are available.
+- `danyn.dev` is in the same Cloudflare account; Workers Paid and Email Sending onboarding are available.
 - Better Auth 1.7 generated schema may need small manual adjustments; we regenerate rather than preserve old migrations.
 - Nuxt Content D1 sharing is verified, but we validate locally and in the first deploy.
 - Nuxt UI v4 migration should be low-touch; any slot/theme breakage gets fixed during the audit.
