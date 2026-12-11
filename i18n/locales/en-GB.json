@@ -1,0 +1,183 @@
+{
+  "seoDescription": "Track your progress and see which Pokémon you are missing!",
+  "aria": {
+    "goTop": "Go to the top",
+    "toggle": "Toggle",
+    "copy": "Copy to clipboard",
+    "clear": "Clear",
+    "password": "Hide password | Show password",
+    "more": "More"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "toggle": "@:aria.toggle theme"
+  },
+  "language": {
+    "toggle": "@:aria.toggle language"
+  },
+  "header": {
+    "home": "Home",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions",
+    "contacts": "Contact Us",
+    "guide": "Guide",
+    "pokedex": "Pokédex",
+    "boxes": "Dex Boxes",
+    "faqs": "FAQs",
+    "games": "Other Games",
+    "auth": "Log in",
+    "forgot": "Forgot Password",
+    "reset-password": "Reset Password"
+  },
+  "footer": {
+    "copyright": "Copyright © 2023-{0} {1} - All Rights Reserved",
+    "property": "Pokémon images, names, forms, and other relevant information are the property of {0}"
+  },
+  "error": {
+    "routes": {
+      "title": "Error - {0}",
+      "notAccessible": "Page not accessible",
+      "fallback": "An error occurred while trying to access this page.\nPlease try again later.",
+      "401": "You are not authenticated, so you cannot access this page.",
+      "403": "You are not authorized to access this page.",
+      "404": "The page you are looking for does not exist.",
+      "500": "Something went wrong. Please try again later."
+    }
+  },
+  "button": {
+    "backHome": "Go back to @:header.home",
+    "login": "@:header.auth"
+  },
+  "account": {
+    "profile": "Logged as {0}",
+    "logout": "Log out"
+  },
+  "search": {
+    "result": "Search results:"
+  },
+  "total": {
+    "pokemon": "Total Pokémons: {0}",
+    "magikarp": "Total Magikarp: {0}",
+    "patterns": "Total Patterns: {0}"
+  },
+  "pokemon": {
+    "icon": "Icon",
+    "model": "Model",
+    "shiny": "Shiny Model"
+  },
+  "home": {
+    "description": "Collect all Pokémon in all their forms and variations. Track your progress and see which Pokémon you are missing!"
+  },
+  "pokedex": {
+    "empty": "No Pokémon found.",
+    "search": "Search a Pokémon...",
+    "onlySprites": "Show only sprites",
+    "generation": "Gen. {0}",
+    "loading": "Loading Pokémon data...",
+    "loadError": "Could not load the Pokémon data.",
+    "forms": "Forms ({0})",
+    "shinyLocked": "Shiny locked",
+    "availableIn": "Available in"
+  },
+  "quest": {
+    "chineseNames": "Chinese Names",
+    "chineseExclusives": "Chinese Exclusives"
+  },
+  "auth": {
+    "errors": {
+      "email": "Enter a valid email address.",
+      "usernameLength": "The username must be between 3 and 32 characters long.",
+      "passwordLength": "The password must be between 8 and 32 characters long.",
+      "passwordMatch": "Passwords do not match."
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "description": "Enter your email address and we will send you a link to reset your password.",
+      "success": "If an account exists for that email, a reset link is on its way.",
+      "submit": "Send reset link",
+      "back": "Back to login",
+      "error": "Could not send the reset email. Please try again later."
+    },
+    "reset": {
+      "title": "Reset your password",
+      "invalid": "This reset link is invalid or has expired.",
+      "success": "Your password has been reset. You can now log in.",
+      "submit": "Reset password",
+      "back": "Back to login",
+      "error": "Could not reset your password. Please try again later.",
+      "fields": {
+        "password": {
+          "label": "New password",
+          "placeholder": "Enter your new password..."
+        },
+        "confirmation": {
+          "label": "Repeat password",
+          "placeholder": "Repeat your new password..."
+        }
+      }
+    },
+    "signin": {
+      "title": "Welcome back!",
+      "description": "Log in to your account to continue using {0}!",
+      "help": "Need an account? {0}",
+      "info": "or use your account credentials:",
+      "forgot": "Forgot your password?",
+      "now": "Register an account now!",
+      "submit": "Log in",
+      "fields": {
+        "email": {
+          "label": "Email",
+          "placeholder": "Enter your email..."
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Enter your password..."
+        },
+        "rememberMe": "Remember login"
+      }
+    },
+    "signup": {
+      "title": "Create a new account",
+      "description": "Sign up to start using {0}!",
+      "help": "Already have an account? {0}",
+      "info": "or fill in the fields below:",
+      "now": "Log in now!",
+      "submit": "Sign up",
+      "fields": {
+        "email": {
+          "label": "Email",
+          "placeholder": "Company or personal email..."
+        },
+        "username": {
+          "label": "Username",
+          "placeholder": "Create a username..."
+        },
+        "password": {
+          "label": "Password",
+          "placeholder": "Create a password...",
+          "mustContain": "{0}. It must contain:",
+          "matched": "Requirement met | Requirement not met",
+          "scores": {
+            "empty": "Enter a password",
+            "weak": "Weak password",
+            "medium": "Fair password",
+            "strong": "Strong password"
+          },
+          "requirements": {
+            "length": "At least 8 characters long",
+            "uppercase": "Contains at least one uppercase letter",
+            "lowercase": "Contains at least one lowercase letter",
+            "number": "Contains at least one number",
+            "special": "Contains at least one special character"
+          }
+        },
+        "confirmation": {
+          "label": "Repeat Password",
+          "placeholder": "Re-enter the password to confirm...",
+          "notMatch": "Passwords do not match"
+        }
+      }
+    }
+  }
+}
